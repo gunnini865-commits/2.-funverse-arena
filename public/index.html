@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FunVerse Arena 2.0 — Neon Party</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-orb orb-one"></div><div class="bg-orb orb-two"></div>
+<div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+<header class="topbar"><div class="brand"><span class="brand-mark">FV</span><div><b>FUNVERSE</b><small>PARTY ARENA</small></div></div><div class="top-actions">
+  <div class="online"><i></i> NEON PARTY ONLINE</div>
+  <button id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 เสียงเปิด</button>
+</div></header>
+<main class="wrap">
+<section id="home" class="panel home-panel neon-panel">
+  <div class="hero-ribbon">✦ SEASON 01 · NEON CITY ✦</div>
+  <div class="profile-strip">
+    <div class="level-badge"><span>LV</span><b id="levelValue">1</b></div>
+    <div class="xp-block"><div class="xp-line"><b id="xpLabel">0 / 100 XP</b><span id="coinLabel">🪙 0</span></div><div class="xp-track"><i id="xpBar"></i></div></div>
+    <button id="openShop" class="shop-open">🛍️ ร้านค้า</button>
+  </div>
+  <div class="eyebrow">MULTIPLAYER MINI GAME PARTY</div>
+  <h1>PLAY TOGETHER.<br><span>HAVE MORE FUN.</span></h1>
+  <p class="sub">รวมแก๊งเพื่อน เลือกมินิเกม แล้วแข่งเก็บคะแนนไปด้วยกัน</p>
+  <div class="home-grid">
+    <div class="field"><label>ชื่อผู้เล่น</label><input id="playerName" maxlength="18" value="Player" placeholder="ใส่ชื่อของคุณ"></div>
+    <div class="field"><label>ชื่อห้องแข่งขัน</label><input id="roomName" maxlength="24" value="FunVerse Party"></div>
+  </div>
+  <div class="avatar-section neon-avatar-section">
+    <div class="section-head"><div><label>CHARACTER SELECT</label><small>เลือกฮีโร่ของคุณ แล้วเข้าสู่ Neon City</small></div><span class="selected-avatar" id="selectedAvatar">🦊</span></div>
+    <div class="avatar-stage emoji-stage"><div id="emojiHero" class="emoji-hero">🦊</div><div class="avatar-stage-caption"><b id="avatarName">NEON FOX</b><small id="avatarTitle">NEON HERO</small></div><div class="model-hint">เลือกอีโมจิฮีโร่ของคุณ</div></div>
+    <div class="avatar-grid" id="avatarGrid">
+      <button class="avatar-choice selected" data-avatar="🦊">🦊</button><button class="avatar-choice" data-avatar="🐼">🐼</button><button class="avatar-choice" data-avatar="🐸">🐸</button><button class="avatar-choice" data-avatar="🐱">🐱</button><button class="avatar-choice" data-avatar="🐯">🐯</button><button class="avatar-choice" data-avatar="🐰">🐰</button><button class="avatar-choice" data-avatar="🐻">🐻</button><button class="avatar-choice" data-avatar="🐵">🐵</button><button class="avatar-choice" data-avatar="🐧">🐧</button><button class="avatar-choice" data-avatar="🦄">🦄</button><button class="avatar-choice" data-avatar="🐲">🐲</button><button class="avatar-choice" data-avatar="🐙">🐙</button>
+    </div>
+  </div>
+  <div class="actions"><button id="createPrivate" class="primary">＋ สร้างห้องส่วนตัว</button><button id="createPublic" class="secondary">สร้างห้องสาธารณะ</button></div>
+  <div class="join-row"><input id="roomCode" maxlength="4" placeholder="กรอกรหัสห้อง"><button id="joinRoom" class="secondary">เข้าร่วมห้อง</button></div>
+  <div class="rooms-head"><div><b>ห้องสาธารณะ</b><small>OPEN ROOMS</small></div><button id="refreshRooms" class="tiny">รีเฟรช</button></div><div id="publicRooms" class="room-list"><p class="muted">กำลังโหลดห้อง...</p></div>
+</section>
+
+<section id="shop" class="panel hidden shop-panel">
+  <div class="section-head"><div><div class="eyebrow">NEON STYLE STORE</div><h2>ร้านค้าแต่งตัว</h2><p class="sub">ซื้อเอฟเฟกต์และเครื่องประดับด้วยเหรียญที่สะสมได้</p></div><button id="closeShop" class="ghost">กลับ</button></div>
+  <div class="shop-balance">ยอดคงเหลือ <b id="shopCoins">🪙 0</b></div>
+  <div id="shopItems" class="shop-grid"></div>
+</section>
+<section id="lobby" class="panel hidden">
+  <div class="lobby-top"><div><div class="eyebrow">YOUR PARTY ROOM</div><h2 id="lobbyTitle">FunVerse Party</h2><p class="sub">ชวนเพื่อนเข้าห้อง แล้วเตรียมตัวให้พร้อม!</p></div><div class="room-code"><small>ROOM CODE</small><b id="codeLabel">----</b><button id="copyCode" class="tiny">คัดลอก</button></div></div>
+  <div class="stats"><div><b id="playerCount">1</b><small>ผู้เล่น</small></div><div><b>100</b><small>ผู้เล่นสูงสุด</small></div><div><b>6+</b><small>โหมดเกม</small></div></div>
+  <div class="section-head"><label>ผู้เข้าแข่งขัน</label><span class="muted" id="lobbyMessage"></span></div><div id="players" class="player-list"></div>
+  <div class="game-picker"><label for="gameSelect">เลือกมินิเกม (เจ้าของห้อง)</label><select id="gameSelect"><option value="reaction">⚡ Reaction Rush — วัดความไว</option><option value="quiz">🧠 Quiz Battle — ตอบคำถาม</option><option value="memory">🌈 Memory Rush — จำลำดับสี</option><option value="maze">🗝️ Maze Escape — หนีออกจากเขาวงกต</option><option value="dash">🏁 Pixel Dash — กดแข่งวิ่ง</option><option value="party">🎉 Party Mix — รวม 4 มินิเกมสุ่ม</option></select></div><div class="game-picker"><label for="durationSelect">เวลาแข่งขัน (Party Mix)</label><select id="durationSelect"><option value="1">⚡ 1 นาที</option><option value="3" selected>🎮 3 นาที</option><option value="5">🏆 5 นาที</option><option value="7">🎊 7 นาที</option><option value="10">👑 10 นาที</option></select><small class="muted">Party Mix จะสลับโจทย์ใหม่ทุก 12 วินาที</small></div>
+  <div class="actions"><button id="readyButton" class="secondary hidden">พร้อมแล้ว</button><button id="startEvent" class="primary">เริ่มเกม</button><button id="leaveRoom" class="ghost">ออกจากห้อง</button></div>
+  <p class="muted center">เจ้าของห้องเริ่มเกมได้เมื่อทุกคนพร้อม • เริ่มเล่นคนเดียวเพื่อทดลองได้</p>
+</section>
+
+<section id="game" class="panel game-panel hidden">
+  <div class="game-top"><div><div class="eyebrow" id="gameEyebrow">MINI GAME</div><h2 id="gameTitle">Reaction Rush</h2></div><div class="round-pill" id="roundLabel">ROUND 1</div></div><div id="partyTimer" class="party-timer hidden">เหลือเวลา <b id="partyTime">03:00</b></div>
+  <div id="gameContent" class="game-content"></div>
+  <div class="live-players"><b>ผู้เล่นในห้อง</b><div id="gamePlayers" class="mini-players"></div></div>
+</section>
+
+<section id="results" class="panel hidden">
+  <div class="eyebrow">ROUND COMPLETE</div><h2>ผลการแข่งขัน</h2><p id="resultMessage" class="sub">คะแนนรอบนี้</p><div id="roundResults" class="result-list"></div><div id="finalBoard" class="board"></div>
+  <div class="actions"><button id="backLobby" class="primary">กลับไปที่ห้อง</button></div>
+</section>
+
+<section id="finished" class="panel hidden">
+  <div class="eyebrow">PARTY CHAMPIONS</div><h2>สุดยอดผู้เข้าแข่งขัน!</h2><p class="sub">ประกาศผลคะแนนรวมของ FunVerse Arena</p><div id="podium" class="podium"></div><div id="finishedBoard" class="board"></div><div class="actions"><button id="backHome" class="primary">กลับหน้าแรก</button></div>
+</section>
+<div id="toast" class="toast"></div>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
